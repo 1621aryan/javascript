@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Transport Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        select, button {
+            padding: 10px;
+            margin-top: 10px;
+            width: 80%;
+        }
+
+        button {
+            background-color: #2c7be5;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1a5ec8;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Travel Transport Dashboard</h2>
+
+    <select id="transport">
+        <option value="">Select Transport</option>
+        <option value="Flight">Flight</option>
+        <option value="Train">Train</option>
+        <option value="Bus">Bus</option>
+    </select>
+
+    <br>
+    <button onclick="runProgram()">Check Availability</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+
+class TravelOption {
+    constructor(destination, price, transport) {
+        this.destination = destination;
+        this.price = price;
+        this.transport = transport;
+    }
+
+    checkTransport(userChoice) {
+
+        if (this.transport === userChoice) {
+            return this.destination + " available by " + this.transport +
+                   " (Rs. " + this.price + ")";
+        } else {
+            return "";
+        }
+    }
+}
+
+function runProgram() {
+
+    let choiceInput = document.getElementById("transport").value;
+
+    let trips = [
+        new TravelOption("Shimla", 10000, "Train"),
+        new TravelOption("Dubai", 45000, "Flight"),
+        new TravelOption("Mysore", 6000, "Bus"),
+        new TravelOption("Singapore", 40000, "Flight"),
+        new TravelOption("Udaipur", 7000, "Train")
+    ];
+
+    let output = "";
+
+    for (let i = 0; i < trips.length; i++) {
+        let result = trips[i].checkTransport(choiceInput);
+
+        if (result !== "") {
+            output += result + "<br>";
+        }
+    }
+
+    if (choiceInput === "") {
+        output = "Please select a transport type.";
+    } else if (output === "") {
+        output = "No destinations available for selected transport.";
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>
